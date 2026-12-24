@@ -1,0 +1,4 @@
+digraph Pipeline {
+  rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#DBEAFE"];
+  Source -> Layout -> SVG; SVG -> PNG; SVG -> PDF;
+}

@@ -1,0 +1,4 @@
+{
+  "markdown-preview-enhanced.plantumlServer": "http://127.0.0.1:18080/plantuml/svg",
+  "markdown-preview-enhanced.krokiServer": "http://127.0.0.1:18080"
+}

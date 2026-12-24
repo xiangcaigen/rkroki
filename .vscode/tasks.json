@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "rkroki: 重启预览服务 (macOS)",
+      "type": "process",
+      "command": "${workspaceFolder}/scripts/macos-service.sh",
+      "args": ["restart"],
+      "problemMatcher": []
+    },
+    {
+      "label": "rkroki: 启动预览服务 (未安装登录项时)",
+      "type": "process",
+      "command": "${workspaceFolder}/target/release/rkroki",
+      "args": ["serve", "--listen", "127.0.0.1:18080"],
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

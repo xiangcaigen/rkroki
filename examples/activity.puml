@@ -1,0 +1,12 @@
+@startuml
+start
+:Receive request;
+if (Cached?) then (yes)
+  :Read image;
+else (no)
+  :Render diagram;
+  :Cache image;
+endif
+:Return image;
+stop
+@enduml

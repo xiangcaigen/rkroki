@@ -1,0 +1,12 @@
+@startuml
+title 订单查询
+actor "用户" as User
+participant "订单服务" as API
+database "数据库" as DB
+User -> API: 查询订单 #1024
+activate API
+API -> DB: SELECT order
+DB --> API: 返回订单明细
+API --> User: 200 OK
+deactivate API
+@enduml

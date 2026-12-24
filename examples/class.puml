@@ -1,0 +1,11 @@
+@startuml
+class Order {
+  +id: String
+  +total(): Money
+}
+class Item {
+  +price: Money
+  +quantity: int
+}
+Order "1" *-- "1..*" Item : contains
+@enduml

@@ -1,0 +1,81 @@
+<svg contentStyleType="text/css" data-diagram-type="SEQUENCE" height="344px" preserveAspectRatio="none" style="width:291px;height:344px;background:#FFFFFF;" version="1.1" viewBox="0 0 291 344" width="291px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" zoomAndPan="magnify">
+  <defs/>
+  <g font-family="sans-serif" lengthAdjust="spacing">
+    <g class="title" data-source-line="1">
+      <text fill="#000" font-size="14" font-weight="700" textLength="56" x="116.693" y="27.988">订单查询</text>
+    </g>
+    <g class="participant-lifeline" data-entity-uid="part1" data-qualified-name="User" data-source-line="2" id="part1-lifeline">
+      <g>
+        <title>用户</title>
+        <rect fill="#000" fill-opacity="0" height="133.795" width="8" x="23.5" y="123.197"/>
+        <line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;" x1="27" x2="27" y1="123.197" y2="256.992"/>
+      </g>
+    </g>
+    <g class="participant-lifeline" data-entity-uid="part2" data-qualified-name="API" data-source-line="3" id="part2-lifeline">
+      <g>
+        <title>订单服务</title>
+        <rect fill="#000" fill-opacity="0" height="133.795" width="8" x="144.268" y="123.197"/>
+        <line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;" x1="147.768" x2="147.768" y1="123.197" y2="256.992"/>
+      </g>
+    </g>
+    <g>
+      <title></title>
+      <rect fill="#FFF" height="86.846" style="stroke:#181818;stroke-width:1;" width="10" x="142.768" y="152.146"/>
+    </g>
+    <g class="participant-lifeline" data-entity-uid="part3" data-qualified-name="DB" data-source-line="4" id="part3-lifeline">
+      <g>
+        <title>数据库</title>
+        <rect fill="#000" fill-opacity="0" height="133.795" width="8" x="252.886" y="123.197"/>
+        <line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5,5;" x1="256.386" x2="256.386" y1="123.197" y2="256.992"/>
+      </g>
+    </g>
+    <g class="participant participant-head" data-entity-uid="part1" data-qualified-name="User" data-source-line="2" id="part1-head">
+      <text fill="#000" font-size="14" textLength="28" x="10" y="120.086">用户</text>
+      <ellipse cx="27" cy="55.599" fill="#E2E2F0" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M27,63.599 L27,90.599 M14,71.599 L40,71.599 M27,90.599 L14,105.599 M27,90.599 L40,105.599" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+    </g>
+    <g class="participant participant-head" data-entity-uid="part2" data-qualified-name="API" data-source-line="3" id="part2-head">
+      <rect fill="#E2E2F0" height="30.099" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="70" x="112.768" y="92.099"/>
+      <text fill="#000" font-size="14" textLength="56" x="119.768" y="112.086">订单服务</text>
+    </g>
+    <g class="participant participant-head" data-entity-uid="part3" data-qualified-name="DB" data-source-line="4" id="part3-head">
+      <text fill="#000" font-size="14" textLength="42" x="232.386" y="120.086">数据库</text>
+      <path d="M238.386,71.099 C238.386,61.099 256.386,61.099 256.386,61.099 C256.386,61.099 274.386,61.099 274.386,71.099 L274.386,97.099 C274.386,107.099 256.386,107.099 256.386,107.099 C256.386,107.099 238.386,107.099 238.386,97.099 L238.386,71.099" fill="#E2E2F0" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M238.386,71.099 C238.386,81.099 256.386,81.099 256.386,81.099 C256.386,81.099 274.386,81.099 274.386,71.099" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+    </g>
+    <g class="participant participant-tail" data-entity-uid="part1" data-qualified-name="User" data-source-line="2" id="part1-tail">
+      <text fill="#000" font-size="14" textLength="28" x="10" y="269.98">用户</text>
+      <ellipse cx="27" cy="281.591" fill="#E2E2F0" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M27,289.591 L27,316.591 M14,297.591 L40,297.591 M27,316.591 L14,331.591 M27,316.591 L40,331.591" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+    </g>
+    <g class="participant participant-tail" data-entity-uid="part2" data-qualified-name="API" data-source-line="3" id="part2-tail">
+      <rect fill="#E2E2F0" height="30.099" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="70" x="112.768" y="256.992"/>
+      <text fill="#000" font-size="14" textLength="56" x="119.768" y="276.98">订单服务</text>
+    </g>
+    <g class="participant participant-tail" data-entity-uid="part3" data-qualified-name="DB" data-source-line="4" id="part3-tail">
+      <text fill="#000" font-size="14" textLength="42" x="232.386" y="269.98">数据库</text>
+      <path d="M238.386,283.091 C238.386,273.091 256.386,273.091 256.386,273.091 C256.386,273.091 274.386,273.091 274.386,283.091 L274.386,309.091 C274.386,319.091 256.386,319.091 256.386,319.091 C256.386,319.091 238.386,319.091 238.386,309.091 L238.386,283.091" fill="#E2E2F0" style="stroke:#181818;stroke-width:0.5;"/>
+      <path d="M238.386,283.091 C238.386,293.091 256.386,293.091 256.386,293.091 C256.386,293.091 274.386,293.091 274.386,283.091" fill="none" style="stroke:#181818;stroke-width:0.5;"/>
+    </g>
+    <g class="message" data-entity-1="part1" data-entity-2="part2" data-source-line="5" id="msg1">
+      <polygon fill="#181818" points="130.768,148.146,140.768,152.146,130.768,156.146,134.768,152.146" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="27" x2="136.768" y1="152.146" y2="152.146"/>
+      <text fill="#000" font-size="13" textLength="91.768" x="34" y="147.257">查询订单 #1024</text>
+    </g>
+    <g class="message" data-entity-1="part2" data-entity-2="part3" data-source-line="7" id="msg2">
+      <polygon fill="#181818" points="244.386,177.095,254.386,181.095,244.386,185.095,248.386,181.095" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <line style="stroke:#181818;stroke-width:1;" x1="152.768" x2="250.386" y1="181.095" y2="181.095"/>
+      <text fill="#000" font-size="13" textLength="84.618" x="159.768" y="176.206">SELECT order</text>
+    </g>
+    <g class="message" data-entity-1="part3" data-entity-2="part2" data-source-line="8" id="msg3">
+      <polygon fill="#181818" points="163.768,206.043,153.768,210.043,163.768,214.043,159.768,210.043" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="157.768" x2="255.386" y1="210.043" y2="210.043"/>
+      <text fill="#000" font-size="13" textLength="78" x="169.768" y="205.155">返回订单明细</text>
+    </g>
+    <g class="message" data-entity-1="part2" data-entity-2="part1" data-source-line="9" id="msg4">
+      <polygon fill="#181818" points="38,234.992,28,238.992,38,242.992,34,238.992" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+      <line style="stroke:#181818;stroke-width:1;stroke-dasharray:2,2;" x1="32" x2="141.768" y1="238.992" y2="238.992"/>
+      <text fill="#000" font-size="13" textLength="44.074" x="44" y="234.103">200 OK</text>
+    </g>
+  </g>
+</svg>

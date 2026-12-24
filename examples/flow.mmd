@@ -1,0 +1,5 @@
+flowchart LR
+  A[Client] --> B{Cache}
+  B -->|Hit| C[Response]
+  B -->|Miss| D[Render]
+  D --> C

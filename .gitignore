@@ -1,0 +1,7 @@
+/.tools/
+/target/
+/output/
+/tmp/
+/verification/
+/assets/stdlib.zip
+.DS_Store

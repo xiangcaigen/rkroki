@@ -1,0 +1,9 @@
+@startuml
+!include <awslib/AWSCommon>
+!include <awslib/Compute/EC2>
+!include <azure/AzureCommon>
+!include <azure/Compute/AzureVirtualMachine>
+EC2(web, "Web", "EC2")
+AzureVirtualMachine(vm, "Worker", "Azure VM")
+web --> vm : sync
+@enduml
