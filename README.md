@@ -111,6 +111,16 @@ cargo build --release --locked --example pixel_diff
 python3 -B scripts/test_visual.py       # 验证视觉检查器
 ```
 
+## 发布（GitHub Releases）
+
+推送 `v*` tag（例如 `git tag v0.4.5 && git push origin v0.4.5`）会触发 [release.yml](.github/workflows/release.yml)：先运行与 [ci.yml](.github/workflows/ci.yml) 一致的检查（`cargo fmt --check`、`cargo clippy --locked --release --all-targets -- -D warnings`、`cargo test --locked --release`），再并行构建并发布三个平台的归档及校验和 `SHA256SUMS`：
+
+- `rkroki-vX.Y.Z-linux-x86_64.tar.gz`（在 Ubuntu 22.04 构建，需 glibc 2.35+）
+- `rkroki-vX.Y.Z-macos-universal.tar.gz`（arm64 + x86_64 universal）
+- `rkroki-vX.Y.Z-windows-x86_64.zip`
+
+每个压缩包顶层为 `rkroki-vX.Y.Z-<platform>/`，内含可执行文件（`rkroki` 或 `rkroki.exe`）、[LICENSE](LICENSE)、[README.md](README.md)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [licenses/](licenses/) 下的全部许可文件。发布二进制不包含云端标准库归档（`assets/stdlib.zip` 不随仓库分发），因此 `awslib`/`azure`/`gcp`/`k8s` 的 include 不可用，C4 与内置主题可用。tag 版本必须与 [Cargo.toml](Cargo.toml) 的 `version` 一致，否则构建中止；也可在 Actions 页面通过 `workflow_dispatch` 指定一个已存在的 tag 手动触发。
+
 ## 许可证
 
 本项目以 MIT 许可证发布，见 [LICENSE](LICENSE)。第三方组件（修改版 plantuml-core、C4-PlantUML、puml-themes、Rust 依赖等）按其各自许可分发，详情见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [licenses/](licenses/)；云端图库不随仓库分发，来源与许可见 [assets/README.md](assets/README.md)。

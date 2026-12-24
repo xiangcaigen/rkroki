@@ -1,0 +1,116 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '要发布的 tag（如 v0.4.5），必须已存在'
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --release --all-targets -- -D warnings
+      - run: cargo test --locked --release
+
+  build:
+    needs: verify
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            platform: linux-x86_64
+            targets: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            platform: windows-x86_64
+            targets: x86_64-pc-windows-msvc
+          - os: macos-latest
+            platform: macos-universal
+            targets: aarch64-apple-darwin x86_64-apple-darwin
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${{ inputs.tag || github.ref_name }}"
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)"
+          if [ "v$version" != "$tag" ]; then
+            echo "::error::tag $tag does not match Cargo.toml version $version (expected v$version)" >&2
+            exit 1
+          fi
+          rustup target add ${{ matrix.targets }}
+          if [ "${{ matrix.platform }}" = "macos-universal" ]; then
+            cargo build --locked --release --target aarch64-apple-darwin
+            cargo build --locked --release --target x86_64-apple-darwin
+            mkdir -p target/release
+            lipo -create -output target/release/rkroki \
+              target/aarch64-apple-darwin/release/rkroki \
+              target/x86_64-apple-darwin/release/rkroki
+            binary=target/release/rkroki
+          elif [ "${{ matrix.platform }}" = "windows-x86_64" ]; then
+            cargo build --locked --release --target "${{ matrix.targets }}"
+            binary=target/x86_64-pc-windows-msvc/release/rkroki.exe
+          else
+            cargo build --locked --release --target "${{ matrix.targets }}"
+            binary=target/x86_64-unknown-linux-gnu/release/rkroki
+          fi
+          "$binary" --version
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            PY=python
+          else
+            PY=python3
+          fi
+          "$PY" scripts/package_release.py --binary "$binary" --tag "$tag" --platform "${{ matrix.platform }}" --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: dist
+          merge-multiple: true
+      - name: Generate checksums
+        working-directory: dist
+        run: sha256sum rkroki-*.tar.gz rkroki-*.zip > SHA256SUMS && cat SHA256SUMS
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* --title "rkroki $TAG" --generate-notes
+          fi
