@@ -36,7 +36,7 @@
 
 ### 预编译包
 
-从 [GitHub Releases](https://github.com/xiangcaigen/rkroki/releases) 下载对应平台的归档（当前版本 0.4.5）：
+从 [GitHub Releases](https://github.com/xiangcaigen/rkroki/releases) 下载对应平台的归档（当前版本 0.4.6）：
 
 | 归档 | 平台说明 |
 | --- | --- |
@@ -66,7 +66,7 @@ cargo build --locked --release
 预期输出：
 
 ```text
-rkroki 0.4.5
+rkroki 0.4.6
 ```
 
 ## 快速开始
@@ -272,9 +272,9 @@ curl -fLsS https://codeload.github.com/plantuml/plantuml/zip/refs/tags/v1.2026.9
 
 ## 发布
 
-推送 `v*` tag（例如 `git tag v0.4.5 && git push origin v0.4.5`）会触发 [.github/workflows/release.yml](.github/workflows/release.yml)：三个平台并行构建并打包，其中 Linux job 在构建前先执行与 CI 相同的 `fmt`、`clippy`、`test` 检查，任一步失败都不会发布；全部成功后生成 `SHA256SUMS` 并发布到 [GitHub Releases](https://github.com/xiangcaigen/rkroki/releases)。也可以在 Actions 页面通过 `workflow_dispatch` 指定一个已存在的 tag 手动触发。
+推送 `v*` tag（例如 `git tag v0.4.6 && git push origin v0.4.6`）会触发 [.github/workflows/release.yml](.github/workflows/release.yml)：四个平台并行构建并打包（Linux、Windows x86_64、Windows ARM64、macOS），其中 Linux job 在构建前先执行与 CI 相同的 `fmt`、`clippy`、`test` 检查，任一步失败都不会发布；全部成功后生成 `SHA256SUMS` 并发布到 [GitHub Releases](https://github.com/xiangcaigen/rkroki/releases)。也可以在 Actions 页面通过 `workflow_dispatch` 指定一个已存在的 tag 手动触发。
 
-tag 版本必须与 [Cargo.toml](Cargo.toml) 的 `version` 一致，否则构建中止。打包逻辑见 [scripts/package_release.py](scripts/package_release.py)。三个归档均不含云端标准库归档，`awslib`/`azure`/`gcp`/`k8s` 的 include 不可用；C4 与内置主题可用。
+tag 版本必须与 [Cargo.toml](Cargo.toml) 的 `version` 一致，否则构建中止。打包逻辑见 [scripts/package_release.py](scripts/package_release.py)。四个归档均不含云端标准库归档，`awslib`/`azure`/`gcp`/`k8s` 的 include 不可用；C4 与内置主题可用。
 
 ## 许可证与声明
 

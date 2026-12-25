@@ -1,6 +1,6 @@
 [package]
 name = "rkroki"
-version = "0.4.5"
+version = "0.4.6"
 edition = "2024"
 description = "Local PlantUML renderer and Kroki-style HTTP service"
 license = "MIT"
