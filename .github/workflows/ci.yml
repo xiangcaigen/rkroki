@@ -35,3 +35,22 @@ jobs:
       - run: cargo test --locked --release --target x86_64-pc-windows-msvc
       - run: python scripts/check_pe_imports.py target/x86_64-pc-windows-msvc/release/rkroki.exe
       - run: bash scripts/smoke_test.sh target/x86_64-pc-windows-msvc/release/rkroki.exe
+
+  # x64 runner 不能执行 ARM64 程序，因此只构建并做 PE 校验，不跑 cargo test 和冒烟脚本。
+  windows-arm64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+      - run: cargo build --locked --release --target aarch64-pc-windows-msvc
+      - run: python scripts/check_pe_imports.py target/aarch64-pc-windows-msvc/release/rkroki.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rkroki-windows-arm64
+          path: target/aarch64-pc-windows-msvc/release/rkroki.exe
+          if-no-files-found: error

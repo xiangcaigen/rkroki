@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLATFORMS = {
     "linux-x86_64": ("rkroki", ".tar.gz"),
     "windows-x86_64": ("rkroki.exe", ".zip"),
+    "windows-arm64": ("rkroki.exe", ".zip"),
     "macos-universal": ("rkroki", ".tar.gz"),
 }
 
