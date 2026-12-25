@@ -23,11 +23,48 @@ fn find_rc_exe() -> Option<PathBuf> {
             return Some(candidate);
         }
     }
-    env::var_os("PATH").and_then(|paths| {
+    if let Some(candidate) = env::var_os("PATH").and_then(|paths| {
         env::split_paths(&paths)
             .map(|dir| dir.join("rc.exe"))
             .find(|candidate| candidate.is_file())
-    })
+    }) {
+        return Some(candidate);
+    }
+
+    // Fallback for GitHub Actions windows-latest, where the SDK env vars are not
+    // set in the build script environment: search Program Files for versioned
+    // Windows Kits bin directories, newest version first.
+    let mut candidates: Vec<(Vec<u32>, PathBuf)> = Vec::new();
+    for key in ["ProgramFiles(x86)", "ProgramFiles"] {
+        let Some(program_files) = env::var_os(key) else {
+            continue;
+        };
+        let bin = PathBuf::from(program_files)
+            .join("Windows Kits")
+            .join("10")
+            .join("bin");
+        let Ok(entries) = fs::read_dir(&bin) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            let file_name = entry.file_name();
+            let Some(name) = file_name.to_str() else {
+                continue;
+            };
+            let version: Option<Vec<u32>> = name
+                .split('.')
+                .map(|part| part.parse::<u32>().ok())
+                .collect();
+            if let Some(version) = version.filter(|v| !v.is_empty()) {
+                candidates.push((version, entry.path().join("x64").join("rc.exe")));
+            }
+        }
+    }
+    candidates.sort_by(|(a, _), (b, _)| b.cmp(a));
+    candidates
+        .into_iter()
+        .find(|(_, candidate)| candidate.is_file())
+        .map(|(_, candidate)| candidate)
 }
 
 #[cfg(target_os = "windows")]
@@ -36,7 +73,7 @@ fn windows_resources(manifest: &Path, out: &Path) {
     println!("cargo:rerun-if-changed={}", manifest_input.display());
     println!("cargo:rustc-link-arg-bins=/MANIFEST:EMBED");
     println!(
-        "cargo:rustc-link-arg-bins=/MANIFESTINPUT:\"{}\"",
+        "cargo:rustc-link-arg-bins=/MANIFESTINPUT:{}",
         manifest_input.display()
     );
 
