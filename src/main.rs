@@ -1,6 +1,22 @@
 #[global_allocator]
 static ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
+#[cfg(windows)]
+#[link(name = "kernel32")]
+unsafe extern "system" {
+    /// <https://learn.microsoft.com/windows/console/getconsoleprocesslist>
+    fn GetConsoleProcessList(process_list: *mut u32, count: u32) -> u32;
+}
+
+/// Explorer double-click gives the process its own console, which has exactly one attached process.
+#[cfg(windows)]
+fn owns_console() -> bool {
+    let mut pids = [0u32; 2];
+    // SAFETY: the buffer holds `pids.len()` entries, exactly as the count argument states.
+    let attached = unsafe { GetConsoleProcessList(pids.as_mut_ptr(), pids.len() as u32) };
+    attached == 1
+}
+
 use clap::{Parser, Subcommand};
 use rkroki::{Engine, Format, MAX_SOURCE, encode, server};
 use std::{
@@ -252,6 +268,19 @@ fn run() -> Result<(), Box<dyn Error>> {
 }
 
 fn main() -> std::process::ExitCode {
+    #[cfg(windows)]
+    if std::env::args_os().len() == 1 && owns_console() {
+        use clap::CommandFactory;
+        let _ = Cli::command().print_help();
+        println!();
+        println!(
+            "提示：rkroki 是命令行程序，请在终端（cmd / PowerShell）中运行，例如 rkroki serve 后访问 http://127.0.0.1:8000"
+        );
+        println!("按 Enter 键关闭…");
+        let _ = io::stdin().read_line(&mut String::new());
+        let _ = io::stdout().flush();
+        return std::process::ExitCode::from(2);
+    }
     match run() {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(err) => {

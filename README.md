@@ -46,6 +46,12 @@
 
 解压后直接运行顶层目录里的 `rkroki`（Windows 为 `rkroki.exe`）。每个归档还包含 [LICENSE](LICENSE)、[README.md](README.md)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [licenses/](licenses/) 下的许可文件。发布二进制不包含云端标准库归档，需要 `awslib`/`azure`/`gcp`/`k8s` 时见[云端标准库](#云端标准库)。
 
+#### Windows 说明
+
+- 预编译包已静态链接 CRT，不需要安装 VC++ 运行库。
+- 双击 `rkroki.exe` 会显示帮助并等待按 Enter；日常使用请在终端（cmd / PowerShell）里运行 `rkroki serve`。
+- 发布包没有代码签名，首次运行时 SmartScreen 会提示“Windows 已保护你的电脑”：点“更多信息”→“仍要运行”；可用 `Get-FileHash` 对照 Release 里的 `SHA256SUMS` 校验文件完整性。
+
 ### 从源码构建
 
 需要支持 edition 2024 的 Rust stable 工具链。PNG 和 PDF 渲染需要本机字体；浏览器显示 SVG 时使用中文字体回退链。
