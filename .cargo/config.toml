@@ -1,0 +1,6 @@
+# Windows 发布包必须能在没有安装 VC++ 运行库的机器上直接运行。
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

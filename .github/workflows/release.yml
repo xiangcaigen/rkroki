@@ -29,6 +29,9 @@ jobs:
           - os: windows-latest
             platform: windows-x86_64
             targets: x86_64-pc-windows-msvc
+          - os: windows-latest
+            platform: windows-arm64
+            targets: aarch64-pc-windows-msvc
           - os: macos-latest
             platform: macos-universal
             targets: aarch64-apple-darwin x86_64-apple-darwin
@@ -71,17 +74,46 @@ jobs:
           elif [ "${{ matrix.platform }}" = "windows-x86_64" ]; then
             cargo build --locked --release --target "${{ matrix.targets }}"
             binary=target/x86_64-pc-windows-msvc/release/rkroki.exe
+          elif [ "${{ matrix.platform }}" = "windows-arm64" ]; then
+            cargo build --locked --release --target "${{ matrix.targets }}"
+            binary=target/aarch64-pc-windows-msvc/release/rkroki.exe
           else
             cargo build --locked --release --target "${{ matrix.targets }}"
             binary=target/x86_64-unknown-linux-gnu/release/rkroki
           fi
-          "$binary" --version
+          if [ "${{ matrix.platform }}" != "windows-arm64" ]; then
+            "$binary" --version
+          fi
           if [ "${{ runner.os }}" = "Windows" ]; then
             PY=python
           else
             PY=python3
           fi
           "$PY" scripts/package_release.py --binary "$binary" --tag "$tag" --platform "${{ matrix.platform }}" --out dist
+      - name: Smoke test
+        if: matrix.platform != 'windows-arm64'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ matrix.platform }}" = "macos-universal" ]; then
+            binary=target/release/rkroki
+          elif [ "${{ matrix.platform }}" = "windows-x86_64" ]; then
+            binary=target/x86_64-pc-windows-msvc/release/rkroki.exe
+          else
+            binary=target/x86_64-unknown-linux-gnu/release/rkroki
+          fi
+          bash scripts/smoke_test.sh "$binary"
+      - name: Verify Windows binary
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ matrix.platform }}" = "windows-arm64" ]; then
+            binary=target/aarch64-pc-windows-msvc/release/rkroki.exe
+          else
+            binary=target/x86_64-pc-windows-msvc/release/rkroki.exe
+          fi
+          python scripts/check_pe_imports.py "$binary"
       - uses: actions/upload-artifact@v4
         with:
           name: release-${{ matrix.platform }}

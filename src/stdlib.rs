@@ -45,6 +45,9 @@ impl Offline {
 
     fn local(&self, name: &str, dir: Option<&str>) -> Option<std::path::PathBuf> {
         let root = self.root.as_ref()?;
+        // On Windows canonicalize() returns a \\?\-prefixed verbatim path, so
+        // root must be canonicalized too for starts_with to match.
+        let root = root.canonicalize().ok()?;
         let path = root
             .join(dir.unwrap_or_default())
             .join(name)

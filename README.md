@@ -43,8 +43,16 @@
 | `rkroki-vX.Y.Z-linux-x86_64.tar.gz` | Ubuntu 22.04 构建，需 glibc 2.35+ |
 | `rkroki-vX.Y.Z-macos-universal.tar.gz` | macOS arm64 + x86_64 universal |
 | `rkroki-vX.Y.Z-windows-x86_64.zip` | Windows x86_64 |
+| `rkroki-vX.Y.Z-windows-arm64.zip` | Windows 11 on ARM（aarch64），例如 Apple Silicon 上 Parallels Desktop 里的 Windows |
 
 解压后直接运行顶层目录里的 `rkroki`（Windows 为 `rkroki.exe`）。每个归档还包含 [LICENSE](LICENSE)、[README.md](README.md)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [licenses/](licenses/) 下的许可文件。发布二进制不包含云端标准库归档，需要 `awslib`/`azure`/`gcp`/`k8s` 时见[云端标准库](#云端标准库)。
+
+#### Windows 说明
+
+- 预编译包已静态链接 CRT，不需要安装 VC++ 运行库。
+- 双击 `rkroki.exe` 会显示帮助并等待按 Enter；日常使用请在终端（cmd / PowerShell）里运行 `rkroki serve`。
+- 发布包没有代码签名，首次运行时 SmartScreen 会提示“Windows 已保护你的电脑”：点“更多信息”→“仍要运行”；可用 `Get-FileHash` 对照 Release 里的 `SHA256SUMS` 校验文件完整性。
+- ARM64 包由 x64 runner 交叉编译，CI 只做构建和 PE 校验（x64 Windows 不能执行 ARM64 程序），运行行为需要自行验证。
 
 ### 从源码构建
 
