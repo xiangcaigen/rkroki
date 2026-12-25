@@ -73,6 +73,11 @@ fn backslash(path: &Path) -> String {
 }
 
 #[cfg(target_os = "windows")]
+fn forward_slash(path: &Path) -> String {
+    path.display().to_string().replace('\\', "/")
+}
+
+#[cfg(target_os = "windows")]
 fn windows_resources(manifest: &Path, out: &Path) {
     let manifest_input = manifest.join("assets/windows/rkroki.manifest");
     println!("cargo:rerun-if-changed={}", manifest_input.display());
@@ -119,7 +124,9 @@ fn windows_resources(manifest: &Path, out: &Path) {
                  VALUE \"Translation\", 0x409, 1200\n\
              END\n\
          END\n",
-        backslash(&icon),
+        // rc.exe treats backslashes inside .rc string literals as escape sequences,
+        // so the ICON path must use forward slashes.
+        forward_slash(&icon),
         numeric[0],
         numeric[1],
         numeric[2],
