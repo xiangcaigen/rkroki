@@ -68,6 +68,11 @@ fn find_rc_exe() -> Option<PathBuf> {
 }
 
 #[cfg(target_os = "windows")]
+fn backslash(path: &Path) -> String {
+    path.display().to_string().replace('/', "\\")
+}
+
+#[cfg(target_os = "windows")]
 fn windows_resources(manifest: &Path, out: &Path) {
     let manifest_input = manifest.join("assets/windows/rkroki.manifest");
     println!("cargo:rerun-if-changed={}", manifest_input.display());
@@ -114,7 +119,7 @@ fn windows_resources(manifest: &Path, out: &Path) {
                  VALUE \"Translation\", 0x409, 1200\n\
              END\n\
          END\n",
-        icon.display(),
+        backslash(&icon),
         numeric[0],
         numeric[1],
         numeric[2],
@@ -131,15 +136,28 @@ fn windows_resources(manifest: &Path, out: &Path) {
     match std::process::Command::new(&rc_exe)
         .arg("/nologo")
         .arg("/fo")
-        .arg(&res)
-        .arg(&rc)
-        .status()
+        .arg(backslash(&res))
+        .arg(backslash(&rc))
+        .output()
     {
-        Ok(status) if status.success() => {
-            println!("cargo:rustc-link-arg-bins={}", res.display());
+        Ok(output) if output.status.success() => {
+            println!("cargo:rustc-link-arg-bins={}", backslash(&res));
         }
-        _ => {
+        Ok(output) => {
+            for stream in [&output.stdout, &output.stderr] {
+                for line in String::from_utf8_lossy(stream).lines() {
+                    let line = line.trim();
+                    if !line.is_empty() {
+                        println!("cargo:warning=rc.exe: {line}");
+                    }
+                }
+            }
             println!("cargo:warning=rc.exe failed; rkroki.exe will have no version info or icon");
+        }
+        Err(err) => {
+            println!(
+                "cargo:warning=rc.exe failed: {err}; rkroki.exe will have no version info or icon"
+            );
         }
     }
 }
